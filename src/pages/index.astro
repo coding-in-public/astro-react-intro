@@ -1,0 +1,43 @@
+---
+import "../styles/global.css";
+
+import { getCollection } from "astro:content";
+
+import Form from "../components/Form";
+
+import { Image } from "astro:assets";
+import blogImage1 from "../assets/blog-placeholder-1.jpg";
+import { getImage } from "astro:assets";
+
+const renderedImage = await getImage({
+  src: blogImage1,
+  alt: "blog image 1",
+  width: 250,
+  height: 250,
+});
+
+const posts = await getCollection("blog");
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Astro + React</title>
+  </head>
+
+  <body>
+    <div class="grid gap-6 p-4 h-screen content-center place-items-center">
+      <div class="grid gap-4">
+        <Image src={blogImage1} height={300} alt="Blog Image 1" />
+        <h2 class="text-2xl font-bold">Blog Posts</h2>
+        <div class="flex gap-6">
+          {posts.map((post) => <h3>{post.data.title}</h3>)}
+        </div>
+      </div>
+      <Form client:load posts={posts} img={renderedImage} />
+    </div>
+  </body>
+</html>
